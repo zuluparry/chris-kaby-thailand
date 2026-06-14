@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chris &amp; Kaby, Wedding Command Centre</title>
+<meta name="description" content="Private wedding planning checklist for Chris and Kaby. Assign, track and tick off every task before the big day.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F3EC; --card:#FFFFFF; --ink:#26221C; --muted:#6E665A; --line:#E7DECE;
+  --teal:#0E6E63; --teal-d:#0A4C44; --gold:#C8932E; --gold-soft:#F6E9CC;
+  --chris:#2F6DB5; --chris-soft:#E2EDF8; --kaby:#C2548A; --kaby-soft:#FBE6F0;
+  --both:#7A5BB0; --both-soft:#EDE7F8; --un:#9A9388; --un-soft:#EFEBE3;
+  --hi:#D9534F; --med:#D8902B; --lo:#7BA05B;
+  --r:16px; --shadow:0 12px 34px -18px rgba(38,34,28,.4);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;margin:0;font-weight:600}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px 90px}
+
+/* HEADER */
+.head{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;padding:26px 16px 22px}
+.head__in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.head__title .script{font-family:'Great Vibes',cursive;font-size:30px;line-height:1}
+.head__title h1{font-size:24px;font-weight:600;letter-spacing:.01em}
+.head__title .sub{font-size:13px;opacity:.85;margin-top:2px}
+.ring{margin-left:auto;display:flex;align-items:center;gap:14px}
+.ring svg{transform:rotate(-90deg)}
+.ring__txt{text-align:right}
+.ring__pct{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:700;line-height:1}
+.ring__sub{font-size:11px;opacity:.85;letter-spacing:.08em;text-transform:uppercase}
+.countdown{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:12px;padding:8px 14px;font-size:13px;font-weight:600}
+.countdown b{font-family:'Cormorant Garamond',serif;font-size:18px}
+
+/* OWNER SUMMARY */
+.owners{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 6px}
+.ocard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.ocard .av{width:34px;height:34px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
+.ocard .nm{font-size:13px;font-weight:600}
+.ocard .st{font-size:12px;color:var(--muted);margin-top:2px}
+.ocard .bar{height:5px;background:var(--line);border-radius:5px;margin-top:8px;overflow:hidden}
+.ocard .bar i{display:block;height:100%;border-radius:5px}
+
+/* TOOLBAR */
+.tools{position:sticky;top:0;z-index:30;background:var(--bg);padding:12px 0 10px;margin-top:8px;border-bottom:1px solid var(--line)}
+.search{width:100%;border:1px solid var(--line);background:var(--card);border-radius:11px;padding:11px 14px;font-size:15px;outline:none}
+.search:focus{border-color:var(--teal)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.fg{display:flex;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px}
+.pill{border:0;background:transparent;border-radius:8px;padding:6px 10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.pill.on{background:var(--teal);color:#fff}
+.pill.on.c-chris{background:var(--chris)} .pill.on.c-kaby{background:var(--kaby)} .pill.on.c-both{background:var(--both)} .pill.on.c-un{background:var(--un)}
+select.cat{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:12.5px;font-weight:600;color:var(--ink);max-width:170px}
+.toggle{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-weight:600;margin-left:auto}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--teal-d)}
+.btn--g{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* CATEGORY */
+.cat-sec{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+.cat-h{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none}
+.cat-h h3{font-size:21px;color:var(--teal-d);flex:1}
+.cat-h .cnt{font-size:12px;color:var(--muted);font-weight:600}
+.cat-h .cbar{width:90px;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.cat-h .cbar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:6px}
+.cat-h .chev{transition:transform .25s;color:var(--muted)}
+.cat-sec.collapsed .chev{transform:rotate(-90deg)}
+.cat-sec.collapsed .tasks{display:none}
+.tasks{padding:0 8px 8px}
+
+/* TASK */
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 8px;border-top:1px solid var(--line)}
+.task:first-child{border-top:0}
+.task.done{opacity:.62}
+.stat{flex-shrink:0;width:26px;height:26px;border-radius:50%;border:2px solid var(--teal);background:#fff;margin-top:1px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.15s}
+.stat svg{width:15px;height:15px;color:#fff;opacity:0}
+.stat.s-progress{border-color:var(--gold);background:var(--gold-soft)}
+.stat.s-progress::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.stat.s-done{background:var(--teal);border-color:var(--teal)}
+.stat.s-done svg{opacity:1}
+.task__main{flex:1;min-width:0}
+.task__t{font-size:15px;font-weight:600;line-height:1.35}
+.task.done .task__t{text-decoration:line-through;text-decoration-color:var(--muted)}
+.task__note{font-size:13px;color:var(--muted);margin-top:2px}
+.task__meta{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.opill{border:0;color:#fff;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;letter-spacing:.02em}
+.o-chris{background:var(--chris)} .o-kaby{background:var(--kaby)} .o-both{background:var(--both)} .o-un{background:var(--un)}
+.tag{font-size:11px;font-weight:600;border-radius:6px;padding:3px 8px;background:var(--un-soft);color:var(--muted)}
+.tag.p-high{background:#fbe3e2;color:var(--hi)} .tag.p-med{background:#f8edd6;color:#9a6512} .tag.p-low{background:#e9f0e0;color:#557a36}
+.tag.due{background:var(--teal-soft,#E2EFEC);color:var(--teal-d)}
+.kebab{flex-shrink:0;border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;padding:2px 6px;border-radius:8px}
+.kebab:hover{background:var(--un-soft)}
+.empty{text-align:center;color:var(--muted);padding:40px 20px;font-size:15px}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(20,18,14,.5);display:none;align-items:center;justify-content:center;z-index:80;padding:18px}
+.ov.open{display:flex}
+.modal{background:var(--card);border-radius:18px;width:100%;max-width:460px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.3);max-height:90vh;overflow:auto}
+.modal h3{font-size:24px;color:var(--teal-d);margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px}
+.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;font-family:inherit;outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-width:64px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button.on{color:#fff;border-color:transparent}
+.seg button.on[data-v=Chris]{background:var(--chris)} .seg button.on[data-v=Kaby]{background:var(--kaby)} .seg button.on[data-v=Both]{background:var(--both)} .seg button.on[data-v=Unassigned]{background:var(--un)}
+.seg button.on[data-v=high]{background:var(--hi)} .seg button.on[data-v=med]{background:var(--med)} .seg button.on[data-v=low]{background:var(--lo)}
+.modal__foot{display:flex;gap:10px;margin-top:18px}
+.modal__foot .btn{flex:1;text-align:center;padding:12px}
+.del-link{background:none;border:0;color:var(--hi);font-size:13px;font-weight:600;margin-top:6px}
+
+.sync-text{font-size:13px;color:var(--muted);line-height:1.5}
+.sync-text textarea{width:100%;height:120px;font-family:ui-monospace,Menlo,monospace;font-size:11px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:10px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;z-index:120;transition:transform .3s;box-shadow:0 12px 30px rgba(0,0,0,.3)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:200;display:none}
+@media(max-width:560px){
+  .owners{grid-template-columns:repeat(2,1fr)}
+  .ring{order:3;margin:0}
+  .head__in{gap:12px}
+  .toggle{margin-left:0}
+}
+</style>
+</head>
+<body>
+<header class="head">
+  <div class="head__in">
+    <div class="head__title">
+      <div class="script">Chris &amp; Kaby</div>
+      <h1>Wedding Command Centre</h1>
+      <div class="sub">The Pavilion Samui, Koh Samui, Thailand</div>
+    </div>
+    <div class="countdown" id="countdown"></div>
+    <div class="ring">
+      <svg width="64" height="64" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="7"/>
+        <circle id="ringFg" cx="32" cy="32" r="28" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="175.9" stroke-dashoffset="175.9"/>
+      </svg>
+      <div class="ring__txt"><div class="ring__pct" id="ringPct">0%</div><div class="ring__sub" id="ringSub">0 of 0 done</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="owners" id="owners"></div>
+
+  <div class="tools">
+    <input class="search" id="search" placeholder="Search tasks...">
+    <div class="filters">
+      <div class="fg" id="ownerFilter">
+        <button class="pill on" data-owner="all">Everyone</button>
+        <button class="pill c-chris" data-owner="Chris">Chris</button>
+        <button class="pill c-kaby" data-owner="Kaby">Kaby</button>
+        <button class="pill c-both" data-owner="Both">Both</button>
+        <button class="pill c-un" data-owner="Unassigned">Open</button>
+      </div>
+      <div class="fg" id="statusFilter">
+        <button class="pill on" data-status="all">All</button>
+        <button class="pill" data-status="todo">To do</button>
+        <button class="pill" data-status="in_progress">Doing</button>
+        <button class="pill" data-status="done">Done</button>
+      </div>
+      <select class="cat" id="catFilter"><option value="all">All categories</option></select>
+      <label class="toggle"><input type="checkbox" id="hideDone"> Hide done</label>
+    </div>
+    <div class="btnrow">
+      <button class="btn btn--g" id="addBtn">+ Add task</button>
+      <button class="btn" id="expandBtn">Expand all</button>
+      <button class="btn" id="syncBtn">Sync between phones</button>
+      <button class="btn" id="resetBtn">Reset</button>
+    </div>
+  </div>
+
+  <div id="list"></div>
+</div>
+
+<!-- TASK MODAL -->
+<div class="ov" id="taskOv">
+  <div class="modal">
+    <h3 id="modalTitle">Add task</h3>
+    <div class="field"><label>Task</label><input id="f_title" placeholder="What needs doing?"></div>
+    <div class="field"><label>Note (optional)</label><textarea id="f_note" rows="2" placeholder="Any detail or context"></textarea></div>
+    <div class="field"><label>Category</label><select id="f_cat"></select></div>
+    <div class="field"><label>Assigned to</label>
+      <div class="seg" id="f_owner">
+        <button data-v="Chris">Chris</button><button data-v="Kaby">Kaby</button><button data-v="Both">Both</button><button data-v="Unassigned">Open</button>
+      </div>
+    </div>
+    <div class="field"><label>Priority</label>
+      <div class="seg" id="f_priority">
+        <button data-v="high">High</button><button data-v="med">Medium</button><button data-v="low">Low</button>
+      </div>
+    </div>
+    <div class="field"><label>Due hint (optional)</label><input id="f_due" placeholder="e.g. Before travel, Jul 2026, On the day"></div>
+    <button class="del-link" id="f_delete" style="display:none">Delete this task</button>
+    <div class="modal__foot">
+      <button class="btn" id="f_cancel">Cancel</button>
+      <button class="btn btn--g" id="f_save">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- SYNC MODAL -->
+<div class="ov" id="syncOv">
+  <div class="modal">
+    <h3>Sync between phones</h3>
+    <div class="sync-text">
+      <p>Plan together from two phones. On this device tap <b>Copy my code</b>, send it to the other person (text, WhatsApp, email), then they paste it below and tap <b>Load code</b>. Whoever loads gets the latest combined list. You can also download a backup file.</p>
+      <div class="btnrow">
+        <button class="btn btn--g" id="copyCode">Copy my code</button>
+        <button class="btn" id="downloadJson">Download backup</button>
+        <label class="btn" style="display:inline-block">Open backup<input type="file" id="uploadJson" accept="application/json" hidden></label>
+      </div>
+      <textarea id="codeBox" placeholder="Paste a code from the other phone here, then tap Load code"></textarea>
+      <div class="btnrow">
+        <button class="btn btn--g" id="loadCode">Load code</button>
+        <button class="btn" id="syncClose">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"></div>
+
+<script id="checklist-data" type="application/json">{"categories": [{"name": "Big Decisions & Legal", "tasks": [{"title": "Confirm Thai ceremony is symbolic or legally registered", "note": "Couple appear already legally married in the UK (marriage cert listed Done in visa docs). Decide whether to legally register the Koh Samui ceremony in Thailand or keep it purely symbolic. This drives most legal paperwork below.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "If legal in Thailand: research district office (amphoe) registration", "note": "Thai legal marriage needs registration at a local amphur. Only pursue if the symbolic-vs-legal decision lands on legal.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Decide on the fire show add-on", "note": "Approx THB 13,000. Decision pending in the spreadsheet. Confirm yes/no with venue so it can be scheduled and balance adjusted.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Confirm final guest headcount band", "note": "Package is approx 40 to 50 pax. Lock the number that drives catering, seating and balance.", "owner": "Both", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Agree overall wedding budget ceiling in GBP", "note": "Budget tracked in Thai baht. Set a GBP cap so currency swings do not blow the plan; note approx GBP equivalent of THB total.", "owner": "Both", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Choose ceremony style and order of service", "note": "Western, Thai, blended or both. Affects flowers, music cues, timeline and officiant.", "owner": "Both", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Confirm officiant or celebrant for the ceremony", "note": "Symbolic celebrant, monk blessing, or friend/family officiant. Check whether the package includes one.", "owner": "Both", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Decide whether to include a Thai blessing or monk ritual", "note": "Common in Koh Samui weddings (water blessing, monk chant). Kaby to advise on family expectations.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Decide on surname change and notify institutions", "note": "If Kaby or Chris is changing name, plan passport, bank, DVLA, HMRC and visa-record updates (careful timing around the live spouse visa).", "owner": "Kaby", "status": "todo", "priority": "med", "due": "After wedding"}, {"title": "Order extra certified copies of the UK marriage certificate", "note": "Get 2 or 3 certified copies before travel. Useful if a Thai venue, hotel or any official asks for proof, and as a backup if the original is lost. Cheap to order from the GRO now.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Carry scanned/backup copies of all key legal documents", "note": "Cloud-store and print spare copies of passports, marriage certificate, visa paperwork, insurance, bookings. Keep one set separate from the originals in case of loss or theft.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "If registering legally in Thailand: get UK affirmation/affidavit of freedom to marry", "note": "Thai legal registration normally requires an affirmation of freedom to marry from the British Embassy plus Thai MFA legalisation and translation. Only relevant if the symbolic-vs-legal decision lands on legal, and it conflicts with already being UK-married, so clarify with the embassy first.", "owner": "Chris", "status": "todo", "priority": "low", "due": "If legal route chosen"}, {"title": "Notify both sets of parents/family of the final plan and roles", "note": "Make sure UK and Thai families know the running order, what is expected of them, and any cultural elements, so nobody is surprised on the day.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Agree language plan for a bilingual ceremony and day", "note": "Decide whether vows, speeches and announcements are run in English, Thai or both, and whether you need a translator or bilingual MC so neither family is lost.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}]}, {"name": "Venue & Package (Pavilion Samui)", "tasks": [{"title": "Pay outstanding venue balance", "note": "50% deposit paid; balance OUTSTANDING. Confirm exact figure, due date and payment method (bank transfer vs on-site).", "owner": "Chris", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Get written confirmation of everything the package includes", "note": "Package covers venue, attire, 1-night pool villa on 22 Aug, romantic dinner, hair & makeup, flowers, music, 2x massage, photo & video 4hr. Get it itemised in writing to avoid surprises.", "owner": "Chris", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Confirm ceremony location on site and wet-weather backup", "note": "August is Koh Samui rainy season. Confirm beach/garden spot and a covered Plan B with the venue.", "owner": "Both", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Confirm ceremony and reception start times with venue", "note": "Align with sunset for photos and with the DJ and dinner timings.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Confirm the 1-night pool villa booking for 22 Aug", "note": "Included in package. Verify the specific villa, check-in/out times and any upgrade option.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Book remaining accommodation at the venue for 21 to 27 Aug", "note": "Samui stay is 21 to 27 Aug. Confirm which nights the couple are at the venue vs only the 22nd from the package.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Ask venue for recommended guest accommodation and rates", "note": "Block-book or get a group rate for the 50 guests near the venue.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Confirm venue capacity, layout and floor plan", "note": "Seating plan, dance-floor area, top table and ceremony aisle for approx 50.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm corkage, drinks and outside-supplier policy", "note": "Check rules before booking external DJ, photographer or extra alcohol; some venues charge corkage or supplier fees.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Confirm noise curfew and after-party rules", "note": "Resorts often have a music curfew. Confirm so the after-party plan (and DJ) fits.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Book the on-site venue walkthrough on arrival in Samui", "note": "Schedule a face-to-face with the wedding coordinator on 21 Aug to confirm setup.", "owner": "Both", "status": "todo", "priority": "high", "due": "21 Aug"}, {"title": "Get the wedding coordinator's name and direct contact", "note": "Single point of contact at The Pavilion for all day-of questions; save to phones.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm changing/get-ready rooms for bride and groom", "note": "Where hair & makeup happens and where the groom party gets ready on the day.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm power, AV and DJ rig requirements at venue", "note": "Sockets, speakers, mixer, mic for speeches; share with the DJ.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm sunset time on 22 Aug and set ceremony start around it", "note": "Koh Samui sunset in late August is roughly 6.30pm. Work the ceremony start back from this so vows and portraits catch the best light and you are not exchanging vows in the dark.", "owner": "Both", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Ask the venue about marquee/tent or indoor backup capacity", "note": "Beyond a vague Plan B, confirm the covered space actually seats ~50 with dining and a dance floor if rain forces a full move indoors.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Confirm wheelchair/elderly access and any mobility needs", "note": "Beach and garden venues can have steps, sand and uneven paths. Check access for any older or less mobile UK/Thai guests.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm shade, fans or aircon for the ceremony and guests", "note": "August midday heat is brutal. Ask about parasols, fans, shaded seating or a later start so guests do not overheat during the ceremony.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm what happens to flowers and decor in heat/humidity", "note": "Ask the venue/florist to set fresh florals as late as possible and keep arrangements out of direct sun so they do not wilt before photos.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Aug 2026"}]}, {"name": "Budget & Payments", "tasks": [{"title": "Build a single master budget tracker (THB and GBP)", "note": "One sheet with every line, deposit paid vs balance due, and a live GBP conversion. Spreadsheet is in THB; add GBP column.", "owner": "Chris", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "List all outstanding deposits and balances with due dates", "note": "Venue balance, DJ, photographer, hotels for 24 and 27 Aug, fire show, catering extras.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Budget the course dinner menu upgrade", "note": "Approx THB 1,800++ per head. Multiply by final headcount; the ++ is service charge plus VAT, so add roughly 17 to 20 percent.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Budget the drinks package x48", "note": "Confirm what the package covers (hours, brands, soft drinks) and final guest count.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Budget kids beverages x2 and extra seating", "note": "Kids drinks x2; extra seating approx THB 589/seat. Confirm how many extra seats are needed beyond the package.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Jul 2026"}, {"title": "Set a sensible contingency buffer (10 to 15 percent)", "note": "For currency moves, last-minute extras and tips.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Plan how to pay suppliers in Thailand", "note": "Decide card vs cash vs transfer for venue balance, tips, taxis; check FX fees and limits.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Get travel money and a low-fee card for the trip", "note": "Order THB cash and a fee-free travel card; note daily ATM limits in Thailand.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Budget cash for vendor tips and gratuities in THB", "note": "Set aside Thai baht cash for tips: coordinator, hair & makeup, photographer/videographer, DJ help, drivers, fire-show crew. Tipping norms differ from the UK, so plan amounts in advance.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Check FX rate and time any large THB transfers", "note": "The venue balance is a big sum in baht. Watch the GBP/THB rate and consider locking it (transfer or card) rather than paying on a bad-rate day at the airport.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Notify bank/card providers of travel dates", "note": "Flag Thailand travel to banks so cards are not blocked for fraud on the venue balance or day-of payments.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Before travel"}, {"title": "Confirm whether the venue takes card or cash for the balance", "note": "Some Thai venues add a card surcharge or only take bank transfer. Confirm the accepted method before deciding how to carry the money.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}]}, {"name": "Guest List & Invitations", "tasks": [{"title": "Finalise the master guest list (UK and Thai sides)", "note": "Approx 50 guests, UK family plus Thai family. Lock names, then split for catering and seating.", "owner": "Both", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Collect full postal and email addresses for all guests", "note": "Needed for invitations and travel info; gather both sides into the tracker.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Send save-the-dates if not already sent", "note": "Destination wedding needs long lead time for guest flights; confirm whether these already went out.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Set the RSVP deadline and tracking method", "note": "Tie to catering and seating cut-offs. Use the Hey Wedding website RSVP plus a backup list.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Track dietary requirements and allergies", "note": "Capture vegetarian, halal, allergies and kids meals for the caterer.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Count children attending and plan for them", "note": "Kids beverages x2 noted; confirm exact number for meals, seating and any entertainment.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm plus-ones policy", "note": "Decide and communicate clearly to avoid headcount creep.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Send guests a travel and logistics info pack", "note": "Flights, recommended hotels, airport, dress code, weather, what to expect; link from the website.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Remind guests to check passport validity and visas", "note": "Most need 6 months passport validity; many nationalities get visa-free entry to Thailand but they must check.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Build the seating plan and table groupings", "note": "Balance UK and Thai sides, languages, families and kids tables.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Assign roles: best man, maid of honour, speakers, ushers", "note": "Confirm who is doing speeches, walking down the aisle, and ushering guests.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Tell guests about the August monsoon/weather and what to pack", "note": "Set expectations: hot, humid, chance of rain. Suggest light fabrics, a compact umbrella/poncho, sun cream and insect repellent so nobody is caught out.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Advise guests on travel vaccinations and health prep", "note": "Point guests to NHS Fit for Travel for Thailand so they sort their own jabs and antimalarial advice in good time.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Remind guests to take out their own travel insurance", "note": "Make clear each guest needs their own cover for medical and cancellation in Thailand.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Share a dress code that suits beach heat", "note": "Tell guests what to wear (e.g. light/semi-formal, sand-friendly shoes, no stilettos on sand) and any colours to avoid clashing with the bridal party palette.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Set up a guest WhatsApp/group chat for the trip", "note": "One channel for travelling guests to share flight info, ask questions and coordinate transfers and the welcome meet-up.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Jul 2026"}, {"title": "Brief guests on the TDAC Thailand arrival card", "note": "Thailand requires a digital arrival card (TDAC) before entry. Remind guests to complete it in the days before they fly.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Aug 2026"}]}, {"name": "Travel & Logistics", "tasks": [{"title": "Confirm and pay outbound and return flights (Gatwick to Bangkok)", "note": "Trip 8 to 28 Aug 2026, London Gatwick to Bangkok, fly home 28th. Confirm tickets are booked and paid.", "owner": "Chris", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Book Koh Samui hotel for the night of 24 Aug", "note": "GAP in the itinerary: 24 Aug Samui night NOT yet booked. Samui block is 21 to 27 Aug.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Book Phuket hotel for the night of 27 Aug", "note": "GAP in the itinerary: 27 Aug Phuket night NOT yet booked before flying home on 28th.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Confirm Bangkok accommodation 9 to 13 Aug", "note": "First leg of the trip; verify booking, dates and address.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm Phuket accommodation 13 to 19 Aug", "note": "Second leg; verify booking and dates.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm Khao Sok / Elephant Hills 19 to 21 Aug", "note": "Elephant Hills tented camp usually sells as a package; confirm inclusions, transfers and what to pack.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Book internal transfer Bangkok to Phuket (13 Aug)", "note": "Domestic flight or other transfer between legs; book and confirm baggage.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Book transfer Phuket to Khao Sok / Elephant Hills (19 Aug)", "note": "Usually a road transfer; often arranged by Elephant Hills. Confirm pickup point and time.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Book transfer Khao Sok to Koh Samui (21 Aug)", "note": "Typically road plus ferry, or onward flight. Arrive Samui with time before the 22nd.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Book transfer Koh Samui to Phuket (27 Aug)", "note": "Flight or ferry-plus-road; align with the unbooked 27 Aug Phuket hotel.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Book airport transfers and Samui ferry/flight legs", "note": "Note Koh Samui airport is privately operated; flights can be pricier. Confirm every island hop.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Arrange airport pickup at Bangkok on arrival (8/9 Aug)", "note": "Pre-book a transfer to the first hotel to avoid hassle after a long flight.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Buy comprehensive travel insurance (incl. wedding cover)", "note": "Cover medical, cancellation, baggage, gadgets and the wedding rings/attire; check it covers activities like elephant camp.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Check passport validity (6+ months) for Chris and Kaby", "note": "Thailand entry needs at least 6 months validity. Verify Kaby's passport given the live UK visa process.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Confirm Kaby's re-entry to the UK is clear", "note": "Critical: Kaby is on a UK spouse visa in progress. Confirm she can leave and re-enter the UK in Aug without jeopardising the application.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Confirm Chris's Thailand entry requirements", "note": "British citizens normally get visa-exempt entry to Thailand for tourism; confirm current rules and the TDAC/arrival card.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Plan how to transport the wedding attire safely", "note": "Dress, suit and after-party outfit need careful packing or carry-on; check airline garment policy.", "owner": "Both", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Plan how to carry the rings safely", "note": "Keep rings in hand luggage, split if possible, declare value on insurance.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Sort phones, eSIM/roaming and data for Thailand", "note": "Buy a Thai eSIM or roaming plan so coordination works on the ground.", "owner": "Both", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Check baggage allowances across all flight legs", "note": "International plus 2 domestic legs may have different limits; budget for the attire and gifts.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Make a master itinerary document for the whole trip", "note": "One doc: every hotel, transfer, time and confirmation number, shared between both phones.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Aug 2026"}, {"title": "Complete the Thailand digital arrival card (TDAC) for Chris and Kaby", "note": "Thailand requires the TDAC online arrival card within 72 hours before arrival. Do both of yours before flying on 8 Aug.", "owner": "Both", "status": "todo", "priority": "high", "due": "Early Aug 2026"}, {"title": "Pack UK-to-Thai power adapters and a multi-USB charger", "note": "Thailand uses 220V with Type A/B/C sockets. Bring adapters and a multi-port charger for phones, polaroid, cameras and devices across all hotels.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Pack a power bank for long travel and the wedding day", "note": "Phones drain fast coordinating the day and on transfer days. Carry a charged power bank (in hand luggage per airline rules).", "owner": "Both", "status": "todo", "priority": "low", "due": "Before travel"}, {"title": "Plan to carry the dress as hand luggage and ask crew to hang it", "note": "Getting the dress to Thailand uncreased: use a breathable garment bag, take it as carry-on, and ask cabin crew to hang it. Have a backup steam/press plan in Samui.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Arrange steaming/pressing of dress and suit on arrival in Samui", "note": "Even carried well, attire creases in transit and humidity. Confirm the resort can steam/press, or pack a travel steamer.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Build buffer time into the 21 Aug arrival in Samui", "note": "Do not arrive the morning of the 22nd. The Khao Sok to Samui leg (road + ferry/flight) can run late. Aim to land on the 21st with margin in case of delays.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Check airline rules for carrying rings, cameras and valuables", "note": "Keep rings, polaroid, cameras and electronics in hand luggage; confirm power-bank and lithium battery limits across all four flight legs.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan luggage storage during the Khao Sok jungle leg", "note": "Elephant Hills tented camp usually limits luggage to a soft overnight bag and stores the rest. Confirm storage so the wedding attire and main cases are safe 19 to 21 Aug.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm travel insurance covers the wedding, attire and rings", "note": "Check the policy specifically covers wedding cancellation, the dress/suit, rings and high-value items, plus the elephant-camp activities, not just standard holiday cover.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Note travel days do not clash with key prep", "note": "The 21 Aug Khao Sok-to-Samui transfer is the day before the wedding. Make sure the venue walkthrough, rehearsal and hair trial fit realistically after a travel day.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}]}, {"name": "Visa & Documents (Kaby's UK spouse visa)", "tasks": [{"title": "Complete the booked TB test", "note": "TB Test = IN PROGRESS (booked). Attend the appointment and collect the certificate; it is a required spouse-visa document.", "owner": "Kaby", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Add the TB certificate to the visa application bundle", "note": "Once issued, file it with the other documents (most of which are Done).", "owner": "Kaby", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Final review of the complete spouse visa document set", "note": "Most documents DONE (IELTS done, healthcare surcharge and others handled). Do a final completeness check before submission.", "owner": "Both", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Confirm IHS (healthcare surcharge) payment receipt is on file", "note": "Surcharge handled per spreadsheet; keep the receipt with the bundle.", "owner": "Kaby", "status": "done", "priority": "med", "due": ""}, {"title": "Keep IELTS / English language certificate accessible", "note": "IELTS done; ensure the certificate copy is in the bundle and the original is safe.", "owner": "Kaby", "status": "done", "priority": "med", "due": ""}, {"title": "Confirm the UK marriage certificate copy is in the bundle", "note": "Listed Done. This is also why the Thailand ceremony is likely symbolic, confirm in Big Decisions.", "owner": "Both", "status": "done", "priority": "med", "due": ""}, {"title": "Verify financial requirement evidence is current", "note": "Payslips/bank statements often must be recent at submission; check dates have not lapsed.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Submit the visa application and biometrics appointment", "note": "Once TB cert is in, submit and book biometrics; note processing time vs the Aug travel dates.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Check passport-handling impact on Aug travel", "note": "Some visa routes hold the passport during processing. Confirm Kaby's passport is available for the 8 to 28 Aug trip.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}]}, {"name": "Attire", "tasks": [{"title": "Buy or confirm the wedding dress", "note": "Listed in attire plan. Allow time for ordering and alterations; some package attire is included, confirm what counts.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Book wedding dress fittings and alterations", "note": "Final fitting close to travel but with buffer; humid Thailand may affect fit/fabric choice.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Buy or confirm the groom's suit", "note": "Listed in attire plan. Choose lightweight, breathable fabric (linen/light wool) for Samui heat.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Book groom's suit fittings", "note": "Tailoring and final fit before travel.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm after-party dress and shoes", "note": "After-party dress and shoes already BOUGHT per spreadsheet. Mark complete once verified.", "owner": "Kaby", "status": "done", "priority": "low", "due": ""}, {"title": "Confirm bridesmaids' dress codes and colours", "note": "Set: Red Wine (Ann, Maew), Orange Tawny (Tabtim, Ton, Kluay), Brown Cider #B3672B (Pon, Sine, Sunwa). Share exact colours and lengths.", "owner": "Kaby", "status": "in_progress", "priority": "high", "due": "Jun 2026"}, {"title": "Confirm each bridesmaid has bought/ordered her dress", "note": "8 bridesmaids across 3 colour groups; chase each to confirm and allow shipping time to Thailand or wear-on-arrival.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Agree bridesmaids' shoes and accessories", "note": "Consistent style within each colour group; consider sand-friendly footwear for a beach setting.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Jul 2026"}, {"title": "Decide and source groomsmen / best man attire", "note": "Not yet noted in the spreadsheet. Choose coordinating suits/shirts and share specs with the group.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Choose the bride's accessories and veil", "note": "Veil, jewellery, hairpiece; coordinate with hair & makeup and flowers.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Choose the bride's wedding and after-party shoes", "note": "Comfortable for beach/garden; a flat option for sand.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Decide on a Thai traditional outfit (optional)", "note": "Many Koh Samui couples do a Thai-dress segment. Kaby to decide if she wants one.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Jun 2026"}]}, {"name": "Beauty & Wellness", "tasks": [{"title": "Confirm hair & makeup included in the package", "note": "Hair & makeup is in the package. Confirm number of looks, who it covers (bride only?) and any extra for bridesmaids.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Book a hair & makeup trial", "note": "Ideally a UK trial before travel, or first day in Samui. Bring inspiration photos.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Plan bridesmaids' hair & makeup", "note": "Decide if they self-do or book the venue stylist; confirm cost and timings for the morning.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Schedule the 2 included massages", "note": "Package includes 2x massage. Book at a relaxing point, e.g. day before the wedding.", "owner": "Both", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Choose humidity-proof, long-wear makeup and hair products", "note": "Samui humidity wrecks standard makeup and hair. Brief the stylist for sweat/humidity-resistant products and a touch-up kit for the day.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan tanning, nails and grooming timing before travel", "note": "Book nails, any tan, haircuts and grooming with enough buffer before the 8 Aug departure so nothing is rushed.", "owner": "Both", "status": "todo", "priority": "low", "due": "Early Aug 2026"}]}, {"name": "Photography & Video", "tasks": [{"title": "Book the UK pre-wedding photo shoot (Bristol)", "note": "Choosing between Albert Palmer, Kalidron and Simon Withyman Photography. NOT booked yet. Pick one and confirm a date.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Compare the three Bristol photographer quotes", "note": "Get availability, price and package from Albert Palmer, Kalidron and Simon Withyman before deciding.", "owner": "Both", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Decide pre-shoot location, outfits and style", "note": "Bristol location, looks and mood; affects the rest of the stationery imagery if used.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Confirm the day-of 4hr photo & video coverage", "note": "Included in package: photo & video, 4 hours. Confirm exact 4-hour window covers ceremony, key portraits and start of reception.", "owner": "Chris", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Decide whether to extend coverage beyond 4 hours", "note": "4hr may not reach the after-party/fire show. Price up extra hours if you want full coverage.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Create the must-have shot list and group photo list", "note": "Family combinations (UK and Thai sides), couple portraits, detail shots; give to the photographer.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Buy polaroid film and an instant camera", "note": "Polaroid films noted in stationery. Confirm camera and enough film packs; bring spares for heat.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Buy and prepare the guest book", "note": "Guest book noted. Decide polaroid-guest-book combo and bring pens that work on the paper.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Brief the videographer on key moments", "note": "Vows, speeches, first dance, fire show (if booked); confirm audio capture for speeches.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Plan golden-hour/sunset couple portraits", "note": "Schedule a short slot at sunset; tell the coordinator and DJ so timeline allows it.", "owner": "Both", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Confirm a wet-weather photo plan with the photographer", "note": "Agree covered backdrops, clear umbrellas and a Plan B shot list if it rains on the 22nd, so portraits still happen.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Protect camera gear and polaroids from heat and humidity", "note": "Heat fogs lenses and degrades instant film. Keep film cool and dry, let gear acclimatise, and store spares out of direct sun.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Plan and label a polaroid/guest-book station", "note": "Set up a clear spot with the instant camera, spare film, pens and the guest book, plus a sign so guests know what to do.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Aug 2026"}]}, {"name": "Flowers & Decor", "tasks": [{"title": "Confirm flowers included in the package", "note": "Flowers are in the package. Confirm exactly what (ceremony arch, bouquet, centrepieces?) and what costs extra.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Choose the bridal bouquet style", "note": "Heat-hardy tropical blooms (orchids etc.) hold up better in Samui; share inspiration with the florist.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Decide bridesmaids' bouquets and buttonholes", "note": "Coordinate with the three dress colours; confirm count and whether included.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan ceremony arch / aisle florals", "note": "Confirm whether the arch is in the package or an upgrade.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan table centrepieces and reception decor", "note": "Tie colours to the wine/tawny/cider palette; confirm what the package covers.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Inventory decorations already bought", "note": "Some decorations already bought per spreadsheet. List them so nothing is duplicated and plan how to transport.", "owner": "Kaby", "status": "in_progress", "priority": "med", "due": "Jun 2026"}, {"title": "Plan how to transport bought decorations to Thailand", "note": "Pack in luggage or ship ahead; check weight and fragility.", "owner": "Both", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Decide on lighting and ambience", "note": "Fairy lights, lanterns, candles for evening; confirm venue allows open flames near the fire show.", "owner": "Both", "status": "todo", "priority": "low", "due": "Jul 2026"}]}, {"name": "Music & Entertainment", "tasks": [{"title": "Confirm the DJ's date", "note": "DJ is Chris's friend, already contacted and available, WAITING TO CONFIRM THE DATE (22 Aug). Lock it in writing now.", "owner": "Chris", "status": "in_progress", "priority": "high", "due": "ASAP"}, {"title": "Sort DJ travel and accommodation", "note": "Friend DJ travelling to Samui: confirm flights, where he stays, and whether the couple covers any costs.", "owner": "Chris", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Confirm DJ equipment vs venue-provided AV", "note": "Package includes music. Clarify whether the DJ brings gear or uses venue rig; cross-check power/AV needs.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Decide ceremony music (processional, signing, recessional)", "note": "Choose songs and cue points; share with whoever plays them.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Choose the first dance song", "note": "Pick and confirm with the DJ; decide if any choreography.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Build the reception and party playlist plus do-not-play list", "note": "Mix UK and Thai favourites; send to the DJ in advance.", "owner": "Both", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Finalise the fire show decision and schedule it", "note": "Approx THB 13,000, pending. If yes, slot it into the evening timeline and confirm safety/space with venue.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Arrange a microphone and PA for speeches", "note": "Confirm mic availability for speeches and announcements; brief the MC/DJ.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Choose an MC / announcer for the day", "note": "Best man, DJ, or coordinator to run announcements; brief on the running order and bilingual needs.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}]}, {"name": "Food & Drink", "tasks": [{"title": "Choose and confirm the course dinner menu", "note": "Approx THB 1,800++ per head. Pick courses, do a tasting if offered, confirm final per-head price including the ++.", "owner": "Both", "status": "todo", "priority": "high", "due": "Jul 2026"}, {"title": "Confirm the drinks package (x48) details", "note": "Hours covered, brands, soft/non-alcoholic options, top-up policy; align count with final headcount.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm kids' beverages and kids' meals", "note": "Kids beverages x2 noted; confirm child meal options and count.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Jul 2026"}, {"title": "Pass all dietary and allergy requirements to the venue", "note": "From the RSVP data: vegetarian, halal, allergies, kids; get written confirmation the kitchen can cater.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Aug 2026"}, {"title": "Decide on the wedding cake", "note": "Confirm whether a cake is included or needs ordering; flavour, size, cutting moment in the timeline.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan canapes / welcome drinks reception", "note": "Drinks and nibbles during photos after the ceremony; confirm with venue.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Confirm extra seating needs", "note": "Extra seating approx THB 589/seat. Work out how many beyond the package and order.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Jul 2026"}, {"title": "Plan a welcome dinner or group meal for guests", "note": "Optional pre-wedding group meal so UK and Thai families meet; book a restaurant if wanted.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Ensure plenty of water and soft drinks for guests in the heat", "note": "August heat means guests need hydration before and during the ceremony. Confirm water/welcome drinks are available on arrival, not just at dinner.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan a day-after recovery brunch or relaxed gathering", "note": "A casual brunch on 23 Aug lets both families wind down together before guests scatter. Book the resort or a nearby spot.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Check ice, drink chilling and cake survival in the heat", "note": "Confirm the venue keeps drinks cold and that any cake/dessert is heat-stable or kept chilled until cutting in August humidity.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Plan late-night snacks for the after-party", "note": "If the party runs late with a fire show and DJ, late-night bites keep guests going. Ask the venue what is possible.", "owner": "Both", "status": "todo", "priority": "low", "due": "Jul 2026"}]}, {"name": "Stationery & Website", "tasks": [{"title": "Design and order invitation cards", "note": "Invitation cards listed. Finalise wording (bilingual EN/TH if helpful), proof carefully, then print.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Send invitations to all guests", "note": "Post UK side and Thai side with enough lead for flight booking; include website and RSVP details.", "owner": "Kaby", "status": "todo", "priority": "high", "due": "Jun 2026"}, {"title": "Keep the Hey Wedding website updated", "note": "Already on Hey Wedding (6-month plan). Add itinerary, travel info, RSVP, dress code and FAQs.", "owner": "Kaby", "status": "in_progress", "priority": "med", "due": "Jun 2026"}, {"title": "Note the Hey Wedding plan expiry", "note": "6-month plan: track when it lapses so the site stays live through the wedding and for thank-yous after.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Order guest souvenirs / favours", "note": "Guest souvenirs noted. Choose, order and plan how to get them to Thailand or buy locally.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan and print order of service / programme", "note": "Especially helpful for a bilingual ceremony; print or display.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Print menus, place cards and table numbers", "note": "Match the seating plan and palette; confirm whether the venue provides any.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Sort all printing in one batch", "note": "Printing noted as a line. Consolidate invitations, menus, signage and favour tags to one printer/run.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}]}, {"name": "Rings, Gifts & Favours", "tasks": [{"title": "Buy or confirm the wedding rings", "note": "Confirm both bands are bought and sized; not explicitly listed in the spreadsheet, so verify.", "owner": "Both", "status": "todo", "priority": "high", "due": "ASAP"}, {"title": "Get the rings checked, cleaned and sized before travel", "note": "Final sizing and insurance valuation before they fly.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Buy bridal-party and parent thank-you gifts", "note": "Gifts for 8 bridesmaids, best man, groomsmen and parents; transport or buy locally.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Decide on a wedding gift list or honeymoon fund", "note": "Many destination couples ask for cash/honeymoon contributions; set up and link from the website.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Choose and prepare guest favours", "note": "Aligns with the souvenirs line in stationery; one favour per place setting.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Jul 2026"}]}, {"name": "Pre-wedding Events", "tasks": [{"title": "Plan the hen do", "note": "Decide UK before travel and/or a Thailand element; date, guests and budget.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan the stag do", "note": "UK before travel and/or in Thailand; date, guests and budget.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Plan a welcome drinks / meet-and-greet in Samui", "note": "Night of 21 Aug so UK and Thai families meet before the wedding; book a venue or use the resort.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Schedule the ceremony rehearsal", "note": "Quick run-through (processional order, where to stand, cues) with coordinator, likely 21 Aug.", "owner": "Both", "status": "todo", "priority": "med", "due": "21 Aug"}, {"title": "Brief the bridal party on roles and timings", "note": "Send the 8 bridesmaids, best man and groomsmen the morning schedule, arrival time and duties.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Aug 2026"}]}, {"name": "Health & Prep", "tasks": [{"title": "Check recommended vaccinations and antimalarials for Thailand", "note": "Visit a travel clinic / GP well ahead; Khao Sok jungle leg may affect advice.", "owner": "Both", "status": "todo", "priority": "high", "due": "Before travel"}, {"title": "Assemble a travel and wedding-day first-aid kit", "note": "Painkillers, plasters, rehydration, anti-diarrhoeal, insect repellent, antihistamines, sun cream, after-sun.", "owner": "Both", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Pack and refill any regular prescriptions", "note": "Enough for the whole 8 to 28 Aug trip plus buffer; carry in original packaging.", "owner": "Both", "status": "todo", "priority": "med", "due": "Before travel"}, {"title": "Plan sun protection and heat strategy for the day", "note": "Samui August is very hot/humid; hydration, shade, fans, SPF so nobody wilts in photos.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Plan jet-lag and rest before the wedding", "note": "Arrive Samui 21 Aug (after Bangkok/Phuket/Khao Sok); build in rest so the couple is fresh on the 22nd.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Check mosquito protection (dengue risk in rainy season)", "note": "Repellent, plug-ins and covered evening wear for the jungle and Samui nights.", "owner": "Both", "status": "todo", "priority": "med", "due": "Before travel"}]}, {"name": "Day-of Coordination & Timeline", "tasks": [{"title": "Build the full wedding-day timeline (22 Aug)", "note": "Hair & makeup start, photos, ceremony, drinks, dinner, speeches, first dance, fire show, party; share with coordinator, DJ and photographer.", "owner": "Both", "status": "todo", "priority": "high", "due": "Aug 2026"}, {"title": "Confirm the timeline with the venue coordinator", "note": "Walk through the running order at the 21 Aug walkthrough and lock it.", "owner": "Both", "status": "todo", "priority": "high", "due": "21 Aug"}, {"title": "Assign a day-of point person (not the couple)", "note": "Coordinator or trusted friend handles vendors and problems so Chris and Kaby can relax.", "owner": "Both", "status": "todo", "priority": "high", "due": "Aug 2026"}, {"title": "Prepare the morning-of schedule for the bridal party", "note": "Exact times for hair/makeup chairs, getting dressed, leaving for the ceremony.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Confirm processional order and who walks the bride", "note": "Aisle order for 8 bridesmaids, groomsmen, parents; who gives away/walks the bride.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Write and rehearse vows / ceremony words", "note": "Personal vows or chosen readings; print a copy and bring a backup.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Confirm the speeches running order", "note": "Who speaks, in what order, length limit; coordinate with the MC and dinner timing.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Prepare an emergency kit for the day", "note": "Sewing kit, pins, plasters, painkillers, stain remover, mints, spare cash, phone chargers, umbrellas for rain.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Make a vendor contact and payment sheet for the day", "note": "Coordinator, DJ, photographer, fire-show crew, hair & makeup with numbers and any balances/tips due.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Assign who holds the rings and marriage documents", "note": "Best man or coordinator; agree handover at the ceremony.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Plan a wet-weather decision and cut-off time", "note": "Agree with the venue when and who decides to move to the covered backup on the day.", "owner": "Both", "status": "todo", "priority": "high", "due": "22 Aug"}, {"title": "Designate someone to carry day-of cash for tips and balances", "note": "Assign a trusted person (best man/coordinator) to hold the THB cash for vendor tips and any final balances so the couple does not handle money on the day.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Stock clear umbrellas/parasols and ponchos as a rain plan", "note": "Have a stash of umbrellas and ponchos ready for guests and photos in case of an August shower.", "owner": "Both", "status": "todo", "priority": "med", "due": "Aug 2026"}, {"title": "Plan guest comfort items: fans, water, sunscreen, insect repellent", "note": "Welcome-basket touches (hand fans, water, mini sunscreen, repellent) keep guests comfortable through a hot beach ceremony.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Pack flat/sand-friendly shoes for the couple to switch into", "note": "Bride and groom should have comfortable flats or barefoot-sandal options for the sand and the long evening, separate from the ceremony shoes.", "owner": "Both", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Confirm a backup music/PA option if DJ gear fails", "note": "Have a phone playlist and a venue speaker as a fallback so the ceremony and party are not silent if the DJ rig has an issue.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Aug 2026"}, {"title": "Brief who manages guests who do not speak the language", "note": "Assign bilingual helpers to look after UK guests among Thai family and vice versa so everyone feels included.", "owner": "Both", "status": "todo", "priority": "low", "due": "Aug 2026"}]}, {"name": "Post-wedding", "tasks": [{"title": "Pay any final balances and settle tips", "note": "Settle outstanding amounts with venue and vendors and hand over gratuities.", "owner": "Chris", "status": "todo", "priority": "high", "due": "After wedding"}, {"title": "Collect and back up all photos and video", "note": "Get the package photo/video files, pre-shoot images, polaroids and guest album; back up immediately.", "owner": "Both", "status": "todo", "priority": "med", "due": "After wedding"}, {"title": "Send thank-you cards to guests", "note": "Use the pre-prepared design; thank guests who travelled and those who gave gifts.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "After wedding"}, {"title": "Send specific thank-yous to vendors and the DJ", "note": "Reviews and a personal thank-you, especially to the friend DJ who travelled.", "owner": "Both", "status": "todo", "priority": "low", "due": "After wedding"}, {"title": "Preserve the dress and keepsakes", "note": "Clean and store the dress, bouquet (if preserved), guest book and polaroids.", "owner": "Kaby", "status": "todo", "priority": "low", "due": "After wedding"}, {"title": "Resolve the surname change paperwork", "note": "If changing names, update passport, bank, HMRC, DVLA and the visa record carefully (timing around the live spouse visa).", "owner": "Kaby", "status": "todo", "priority": "med", "due": "After wedding"}, {"title": "Update wills and beneficiaries", "note": "Marriage may revoke prior wills under UK law; review now married (also in Big Decisions).", "owner": "Both", "status": "todo", "priority": "med", "due": "After wedding"}, {"title": "Settle up shared wedding costs and close the budget tracker", "note": "Reconcile who paid what, final THB/GBP total, archive receipts.", "owner": "Chris", "status": "todo", "priority": "low", "due": "After wedding"}]}, {"name": "Guest Welcome & Hospitality", "tasks": [{"title": "Prepare guest welcome packs/bags", "note": "A small welcome bag (itinerary card, map, water, snacks, sunscreen, insect repellent, local SIM tip) for arriving guests sets the tone and helps them settle.", "owner": "Kaby", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Create a one-page Koh Samui guest info sheet", "note": "Local tips: nearest pharmacy and hospital, taxi/Grab info, ATMs, currency, tipping, the wedding venue address in Thai for drivers.", "owner": "Chris", "status": "todo", "priority": "med", "due": "Jul 2026"}, {"title": "Arrange or recommend guest airport transfers in Samui", "note": "Help guests get from Samui airport/ferry to their hotels, either a recommended service or a shared booking.", "owner": "Chris", "status": "todo", "priority": "low", "due": "Jul 2026"}, {"title": "Plan optional group activities for guests around the wedding", "note": "Guests are travelling a long way. A suggested boat trip, dinner or beach day (outside the wedding) gives them more to do.", "owner": "Both", "status": "todo", "priority": "low", "due": "Jul 2026"}]}, {"name": "Honeymoon", "tasks": [{"title": "Decide whether the trip doubles as the honeymoon or is separate", "note": "The 8 to 28 Aug trip is largely a group/family itinerary. Decide if you want dedicated couple time built in or a separate honeymoon later.", "owner": "Both", "status": "todo", "priority": "med", "due": "Jun 2026"}, {"title": "Protect couple-only time after the wedding", "note": "Ring-fence some nights (e.g. the Samui 24/25 Aug stretch) as just the two of you rather than entertaining guests the whole trip.", "owner": "Both", "status": "todo", "priority": "low", "due": "Jul 2026"}]}]}</script>
+<script>
+(function(){
+  "use strict";
+  var KEY='ck_planner_v1';
+  var SEED={categories:[]};
+  try{ SEED=JSON.parse(document.getElementById('checklist-data').textContent)||{categories:[]}; }catch(e){}
+
+  var OWNERS=['Chris','Kaby','Both','Unassigned'];
+  var ownerClass={Chris:'o-chris',Kaby:'o-kaby',Both:'o-both',Unassigned:'o-un'};
+  var ownerShort={Chris:'Chris',Kaby:'Kaby',Both:'Both',Unassigned:'Open'};
+  var STATES=['todo','in_progress','done'];
+
+  function slug(s){return (s||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48);}
+  function esc(s){return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+  /* Build master list from seed with stable ids */
+  var seedTasks=[],seedCats=[];
+  (SEED.categories||[]).forEach(function(cat){
+    if(seedCats.indexOf(cat.name)<0)seedCats.push(cat.name);
+    (cat.tasks||[]).forEach(function(t,i){
+      var id=slug(cat.name)+'::'+slug(t.title)+'::'+i;
+      seedTasks.push({id:id,category:cat.name,title:t.title,note:t.note||'',owner:OWNERS.indexOf(t.owner)>=0?t.owner:'Unassigned',status:STATES.indexOf(t.status)>=0?t.status:'todo',priority:['high','med','low'].indexOf(t.priority)>=0?t.priority:'med',due:t.due||'',seed:true});
+    });
+  });
+
+  /* State */
+  var store=load();
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};}}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(store));}catch(e){}}
+  store.overrides=store.overrides||{};
+  store.custom=store.custom||[];
+  store.deleted=store.deleted||[];
+  store.collapsed=store.collapsed||[];
+  store.ui=store.ui||{};
+
+  function effective(){
+    var out=[];
+    seedTasks.forEach(function(t){
+      if(store.deleted.indexOf(t.id)>=0)return;
+      var ov=store.overrides[t.id]||{};
+      out.push(Object.assign({},t,ov));
+    });
+    store.custom.forEach(function(c){ if(store.deleted.indexOf(c.id)<0)out.push(Object.assign({seed:false},c)); });
+    return out;
+  }
+  function allCats(){
+    var cats=seedCats.slice();
+    store.custom.forEach(function(c){if(cats.indexOf(c.category)<0)cats.push(c.category);});
+    return cats;
+  }
+  function setField(id,field,val){
+    var seed=seedTasks.find(function(t){return t.id===id;});
+    if(seed){ store.overrides[id]=store.overrides[id]||{}; store.overrides[id][field]=val; }
+    else { var c=store.custom.find(function(x){return x.id===id;}); if(c)c[field]=val; }
+    save();
+  }
+
+  /* UI state */
+  var filterOwner='all',filterStatus='all',filterCat='all',query='',hideDone=false;
+  var prevPct=0,confettiDone=false;
+
+  var elList=document.getElementById('list');
+  function render(){
+    var tasks=effective();
+    /* progress */
+    var total=tasks.length, done=tasks.filter(function(t){return t.status==='done';}).length;
+    var pct=total?Math.round(done/total*100):0;
+    document.getElementById('ringPct').textContent=pct+'%';
+    document.getElementById('ringSub').textContent=done+' of '+total+' done';
+    var R=28,C=2*Math.PI*R; var fg=document.getElementById('ringFg');
+    fg.setAttribute('stroke-dasharray',C.toFixed(1));
+    fg.setAttribute('stroke-dashoffset',(C*(1-pct/100)).toFixed(1));
+    if(pct===100 && prevPct<100 && total>0 && !confettiDone){ confettiDone=true; burst(); toast('Every task done. You did it!'); }
+    prevPct=pct;
+
+    /* owners summary */
+    var ow=document.getElementById('owners'); ow.innerHTML='';
+    OWNERS.forEach(function(o){
+      var list=tasks.filter(function(t){return t.owner===o;});
+      var od=list.filter(function(t){return t.status==='done';}).length;
+      var p=list.length?Math.round(od/list.length*100):0;
+      var av=o==='Both'?'C+K':(o==='Unassigned'?'?':o[0]);
+      var col=o==='Chris'?'var(--chris)':o==='Kaby'?'var(--kaby)':o==='Both'?'var(--both)':'var(--un)';
+      var c=document.createElement('div');c.className='ocard';
+      c.innerHTML='<div class="av" style="background:'+col+'">'+av+'</div><div class="nm">'+ownerShort[o]+'</div>'
+        +'<div class="st">'+od+' / '+list.length+' done</div><div class="bar"><i style="width:'+p+'%;background:'+col+'"></i></div>';
+      ow.appendChild(c);
+    });
+
+    /* category filter dropdown */
+    var cf=document.getElementById('catFilter');
+    var cats=allCats();
+    if(cf.options.length!==cats.length+1){
+      cf.innerHTML='<option value="all">All categories</option>'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('');
+      cf.value=filterCat;
+    }
+
+    /* filter tasks */
+    var q=query.trim().toLowerCase();
+    var shown=tasks.filter(function(t){
+      if(filterOwner!=='all'&&t.owner!==filterOwner)return false;
+      if(filterStatus!=='all'&&t.status!==filterStatus)return false;
+      if(filterCat!=='all'&&t.category!==filterCat)return false;
+      if(hideDone&&t.status==='done')return false;
+      if(q&&(t.title+' '+t.note+' '+t.category).toLowerCase().indexOf(q)<0)return false;
+      return true;
+    });
+
+    elList.innerHTML='';
+    if(!shown.length){ elList.innerHTML='<div class="empty">No tasks match these filters.</div>'; return; }
+
+    cats.forEach(function(cat){
+      var ct=shown.filter(function(t){return t.category===cat;});
+      if(!ct.length)return;
+      var catAll=tasks.filter(function(t){return t.category===cat;});
+      var catDone=catAll.filter(function(t){return t.status==='done';}).length;
+      var cp=catAll.length?Math.round(catDone/catAll.length*100):0;
+      var collapsed=store.collapsed.indexOf(cat)>=0;
+      var sec=document.createElement('section');sec.className='cat-sec'+(collapsed?' collapsed':'');
+      sec.innerHTML='<div class="cat-h" data-cat="'+esc(cat)+'">'
+        +'<h3>'+esc(cat)+'</h3><div class="cbar"><i style="width:'+cp+'%"></i></div>'
+        +'<span class="cnt">'+catDone+'/'+catAll.length+'</span>'
+        +'<svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>'
+        +'<div class="tasks"></div>';
+      var tc=sec.querySelector('.tasks');
+      ct.forEach(function(t){ tc.appendChild(taskEl(t)); });
+      elList.appendChild(sec);
+    });
+  }
+
+  function taskEl(t){
+    var d=document.createElement('div');d.className='task'+(t.status==='done'?' done':'');d.dataset.id=t.id;
+    var statCls='stat'+(t.status==='done'?' s-done':t.status==='in_progress'?' s-progress':'');
+    var due=t.due?'<span class="tag due">'+esc(t.due)+'</span>':'';
+    var pr=t.priority==='high'?'<span class="tag p-high">High</span>':(t.priority==='low'?'<span class="tag p-low">Low</span>':'<span class="tag p-med">Med</span>');
+    d.innerHTML='<div class="'+statCls+'" data-act="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg></div>'
+      +'<div class="task__main">'
+        +'<div class="task__t">'+esc(t.title)+'</div>'
+        +(t.note?'<div class="task__note">'+esc(t.note)+'</div>':'')
+        +'<div class="task__meta"><button class="opill '+ownerClass[t.owner]+'" data-act="owner">'+ownerShort[t.owner]+'</button>'+pr+due+'</div>'
+      +'</div>'
+      +'<button class="kebab" data-act="edit">&#8942;</button>';
+    return d;
+  }
+
+  /* interactions */
+  elList.addEventListener('click',function(e){
+    var head=e.target.closest('.cat-h');
+    if(head){ var cat=head.dataset.cat; var i=store.collapsed.indexOf(cat); if(i>=0)store.collapsed.splice(i,1); else store.collapsed.push(cat); save(); render(); return; }
+    var act=e.target.closest('[data-act]'); if(!act)return;
+    var row=e.target.closest('.task'); if(!row)return; var id=row.dataset.id;
+    var t=effective().find(function(x){return x.id===id;}); if(!t)return;
+    var a=act.dataset.act;
+    if(a==='status'){ var ni=(STATES.indexOf(t.status)+1)%3; setField(id,'status',STATES[ni]); render(); }
+    else if(a==='owner'){ var oi=(OWNERS.indexOf(t.owner)+1)%OWNERS.length; setField(id,'owner',OWNERS[oi]); render(); }
+    else if(a==='edit'){ openModal(t); }
+  });
+
+  /* filters */
+  document.getElementById('ownerFilter').addEventListener('click',function(e){var b=e.target.closest('[data-owner]');if(!b)return;filterOwner=b.dataset.owner;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});render();});
+  document.getElementById('statusFilter').addEventListener('click',function(e){var b=e.target.closest('[data-status]');if(!b)return;filterStatus=b.dataset.status;[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b);});render();});
+  document.getElementById('catFilter').addEventListener('change',function(){filterCat=this.value;render();});
+  document.getElementById('search').addEventListener('input',function(){query=this.value;render();});
+  document.getElementById('hideDone').addEventListener('change',function(){hideDone=this.checked;render();});
+  var expanded=true;
+  document.getElementById('expandBtn').addEventListener('click',function(){
+    expanded=!expanded;
+    if(expanded){store.collapsed=[];this.textContent='Collapse all';}
+    else {store.collapsed=allCats().slice();this.textContent='Expand all';}
+    save();render();
+  });
+
+  /* MODAL */
+  var taskOv=document.getElementById('taskOv'),editingId=null;
+  function segSet(wrap,val){[].forEach.call(wrap.children,function(b){b.classList.toggle('on',b.dataset.v===val);});}
+  function segGet(wrap){var on=wrap.querySelector('.on');return on?on.dataset.v:'';}
+  document.querySelectorAll('.seg').forEach(function(s){s.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;segSet(s,b.dataset.v);});});
+  function fillCatSelect(sel,val){
+    var cats=allCats();
+    sel.innerHTML=cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join('')+'<option value="__new">+ New category...</option>';
+    if(val)sel.value=val;
+  }
+  document.getElementById('f_cat').addEventListener('change',function(){
+    if(this.value==='__new'){var n=prompt('New category name:');if(n){var o=document.createElement('option');o.value=n;o.textContent=n;this.insertBefore(o,this.lastChild);this.value=n;}else{this.selectedIndex=0;}}
+  });
+  function openModal(t){
+    editingId=t?t.id:null;
+    document.getElementById('modalTitle').textContent=t?'Edit task':'Add task';
+    document.getElementById('f_title').value=t?t.title:'';
+    document.getElementById('f_note').value=t?t.note:'';
+    fillCatSelect(document.getElementById('f_cat'),t?t.category:(filterCat!=='all'?filterCat:allCats()[0]));
+    segSet(document.getElementById('f_owner'),t?t.owner:'Unassigned');
+    segSet(document.getElementById('f_priority'),t?t.priority:'med');
+    document.getElementById('f_due').value=t?t.due:'';
+    document.getElementById('f_delete').style.display=t?'block':'none';
+    taskOv.classList.add('open');
+    setTimeout(function(){document.getElementById('f_title').focus();},50);
+  }
+  document.getElementById('addBtn').addEventListener('click',function(){openModal(null);});
+  document.getElementById('f_cancel').addEventListener('click',function(){taskOv.classList.remove('open');});
+  taskOv.addEventListener('click',function(e){if(e.target===taskOv)taskOv.classList.remove('open');});
+  document.getElementById('f_save').addEventListener('click',function(){
+    var title=document.getElementById('f_title').value.trim();if(!title){toast('Give the task a name');return;}
+    var data={title:title,note:document.getElementById('f_note').value.trim(),category:document.getElementById('f_cat').value,owner:segGet(document.getElementById('f_owner'))||'Unassigned',priority:segGet(document.getElementById('f_priority'))||'med',due:document.getElementById('f_due').value.trim()};
+    if(data.category==='__new'||!data.category)data.category='General';
+    if(editingId){
+      var seed=seedTasks.find(function(t){return t.id===editingId;});
+      if(seed){store.overrides[editingId]=Object.assign({},store.overrides[editingId],data);}
+      else {var c=store.custom.find(function(x){return x.id===editingId;});if(c)Object.assign(c,data);}
+    } else {
+      data.id='custom-'+Date.now()+'-'+Math.floor(Math.random()*9999);data.status='todo';store.custom.push(data);
+    }
+    save();taskOv.classList.remove('open');render();
+  });
+  document.getElementById('f_delete').addEventListener('click',function(){
+    if(!editingId)return;
+    if(!confirm('Delete this task?'))return;
+    var seed=seedTasks.find(function(t){return t.id===editingId;});
+    if(seed){if(store.deleted.indexOf(editingId)<0)store.deleted.push(editingId);}
+    else {store.custom=store.custom.filter(function(x){return x.id!==editingId;});}
+    save();taskOv.classList.remove('open');render();
+  });
+
+  /* SYNC */
+  var syncOv=document.getElementById('syncOv');
+  document.getElementById('syncBtn').addEventListener('click',function(){syncOv.classList.add('open');document.getElementById('codeBox').value='';});
+  document.getElementById('syncClose').addEventListener('click',function(){syncOv.classList.remove('open');});
+  syncOv.addEventListener('click',function(e){if(e.target===syncOv)syncOv.classList.remove('open');});
+  function exportObj(){return {v:1,overrides:store.overrides,custom:store.custom,deleted:store.deleted};}
+  function encode(){try{return btoa(unescape(encodeURIComponent(JSON.stringify(exportObj()))));}catch(e){return JSON.stringify(exportObj());}}
+  function applyImport(obj){
+    if(!obj||typeof obj!=='object')throw 0;
+    store.overrides=Object.assign({},store.overrides,obj.overrides||{});
+    var byId={};store.custom.forEach(function(c){byId[c.id]=c;});(obj.custom||[]).forEach(function(c){byId[c.id]=c;});
+    store.custom=Object.keys(byId).map(function(k){return byId[k];});
+    (obj.deleted||[]).forEach(function(d){if(store.deleted.indexOf(d)<0)store.deleted.push(d);});
+    save();render();
+  }
+  document.getElementById('copyCode').addEventListener('click',function(){
+    var code=encode();
+    if(navigator.clipboard){navigator.clipboard.writeText(code).then(function(){toast('Code copied. Send it to the other phone.');},function(){document.getElementById('codeBox').value=code;toast('Copy the code shown below.');});}
+    else{document.getElementById('codeBox').value=code;toast('Copy the code shown below.');}
+  });
+  document.getElementById('loadCode').addEventListener('click',function(){
+    var v=document.getElementById('codeBox').value.trim();if(!v){toast('Paste a code first');return;}
+    try{var json;try{json=decodeURIComponent(escape(atob(v)));}catch(e){json=v;}applyImport(JSON.parse(json));toast('Synced. Lists merged.');syncOv.classList.remove('open');}
+    catch(e){toast('That code did not work');}
+  });
+  document.getElementById('downloadJson').addEventListener('click',function(){
+    var blob=new Blob([JSON.stringify(exportObj(),null,2)],{type:'application/json'});
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ck-wedding-planner-backup.json';a.click();toast('Backup downloaded');
+  });
+  document.getElementById('uploadJson').addEventListener('change',function(){
+    var f=this.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{applyImport(JSON.parse(r.result));toast('Backup loaded');syncOv.classList.remove('open');}catch(e){toast('Could not read that file');}};r.readAsText(f);
+  });
+
+  /* RESET */
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    if(!confirm('Reset everything back to the starting checklist? Your ticks, notes and added tasks will be cleared on this device.'))return;
+    store={overrides:{},custom:[],deleted:[],collapsed:[],ui:{}};save();confettiDone=false;prevPct=0;render();toast('Reset done');
+  });
+
+  /* COUNTDOWN */
+  (function(){
+    var target=new Date('2026-08-22T00:00:00+07:00').getTime();
+    var diff=target-Date.now();var dleft=Math.ceil(diff/864e5);
+    var c=document.getElementById('countdown');
+    if(dleft>0)c.innerHTML='<b>'+dleft+'</b> days to go';
+    else if(dleft===0)c.innerHTML='<b>Today!</b>';
+    else c.innerHTML='Married &#10084;';
+  })();
+
+  /* TOAST + CONFETTI */
+  var toastT;
+  function toast(m){var el=document.getElementById('toast');el.textContent=m;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(function(){el.classList.remove('show');},2600);}
+  function burst(){
+    var cv=document.getElementById('confetti');cv.style.display='block';var ctx=cv.getContext('2d');
+    cv.width=innerWidth;cv.height=innerHeight;var cols=['#0E6E63','#C8932E','#C2548A','#2F6DB5','#E0735A'];
+    var ps=[];for(var i=0;i<140;i++)ps.push({x:Math.random()*cv.width,y:-20-Math.random()*cv.height*0.4,r:4+Math.random()*6,c:cols[i%cols.length],vy:2+Math.random()*4,vx:-2+Math.random()*4,a:Math.random()*Math.PI});
+    var t0=Date.now();
+    (function loop(){
+      var el=Date.now()-t0;ctx.clearRect(0,0,cv.width,cv.height);
+      ps.forEach(function(p){p.y+=p.vy;p.x+=p.vx;p.a+=0.1;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*0.6);ctx.restore();});
+      if(el<4200)requestAnimationFrame(loop);else cv.style.display='none';
+    })();
+  }
+
+  render();
+})();
+</script>
+</body>
+</html>
